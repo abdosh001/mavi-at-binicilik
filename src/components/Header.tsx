@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { assetPath, BUSINESS, buildWhatsAppUrl } from "@/lib/business";
 import { CONTENT, type Lang } from "@/lib/content";
 import {
@@ -19,6 +19,9 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
   const copy = CONTENT[lang];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -30,12 +33,45 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
   useEffect(() => {
     if (menuOpen) {
       document.body.style.overflow = "hidden";
+      closeButtonRef.current?.focus();
     } else {
       document.body.style.overflow = "";
     }
     return () => {
       document.body.style.overflow = "";
     };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = menuPanelRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])'
+        );
+        if (!focusable?.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
   const navItems = [
@@ -156,8 +192,14 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
 
             {/* Mobile Menu Button */}
             <button
+              ref={menuButtonRef}
               type="button"
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={() =>
+                setMenuOpen((prev) => {
+                  if (prev) menuButtonRef.current?.focus();
+                  return !prev;
+                })
+              }
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
@@ -177,7 +219,11 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="fixed inset-0 z-50 flex flex-col bg-navy text-cream lg:hidden"
+          ref={menuPanelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-menu-title"
+          className="menu-enter fixed inset-0 z-50 flex flex-col bg-navy text-cream lg:hidden"
         >
           <div className="flex items-center justify-between border-b border-cream/10 px-5 py-4">
             <div className="flex items-center gap-3">
@@ -189,7 +235,10 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
                 className="h-8 w-auto object-contain"
               />
               <div className="flex flex-col leading-none">
-                <span className="font-serif text-xl font-semibold tracking-[0.12em] text-cream">
+                <span
+                  id="mobile-menu-title"
+                  className="font-serif text-xl font-semibold tracking-[0.12em] text-cream"
+                >
                   MAVİ AT
                 </span>
                 <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.22em] text-saddle-light">
@@ -198,10 +247,14 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
               </div>
             </div>
             <button
+              ref={closeButtonRef}
               type="button"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setMenuOpen(false);
+                menuButtonRef.current?.focus();
+              }}
               aria-label={copy.nav.closeMenu}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-cream/20 text-cream"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-saddle-light hover:text-saddle-light"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
@@ -216,9 +269,15 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="font-serif text-3xl font-normal tracking-wide text-cream transition-colors hover:text-saddle-light"
+                className="group flex items-center justify-between font-serif text-3xl font-normal tracking-wide text-cream transition-colors hover:text-saddle-light"
               >
                 {item.label}
+                <span
+                  aria-hidden="true"
+                  className="text-sm text-saddle-light opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
+                >
+                  ↗
+                </span>
               </a>
             ))}
           </nav>

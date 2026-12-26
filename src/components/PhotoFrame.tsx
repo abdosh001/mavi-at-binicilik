@@ -28,7 +28,7 @@ export function PhotoFrame({
   if (slot.src) {
     return (
       <figure
-        className={`relative overflow-hidden rounded-sm bg-cream-warm ${slot.aspect} ${className}`}
+        className={`group relative overflow-hidden rounded-xl bg-cream-warm shadow-[0_16px_50px_-34px_rgba(18,35,56,0.55)] ring-1 ring-navy/5 ${slot.aspect} ${className}`}
       >
         {/* Local optimised WebP image */}
         <img
@@ -36,7 +36,7 @@ export function PhotoFrame({
           alt={label}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
         />
       </figure>
     );

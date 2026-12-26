@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
   background-color: var(--color-cream);
   color: var(--color-ink);
 }
@@ -36,11 +37,89 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at 92% 8%, rgba(184, 132, 84, 0.045), transparent 28rem),
+    radial-gradient(ellipse at 4% 42%, rgba(18, 35, 56, 0.025), transparent 32rem);
 }
 
 ::selection {
   background-color: #9c6b3f;
   color: #f7f3ec;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a[href] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-saddle);
+  outline-offset: 4px;
+}
+
+.hero-enter {
+  animation: hero-enter 850ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.menu-enter {
+  animation: menu-enter 280ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.gallery-item-enter {
+  animation: gallery-item-enter 420ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.lightbox-enter {
+  animation: lightbox-enter 240ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gallery-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lightbox-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Subtle architectural grain pattern for photography placeholders */
@@ -55,6 +134,17 @@ body {
       transparent 1px,
       transparent 14px
     );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .photo-placeholder-surface-dark {
