@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #122338;
+  --color-navy-light: #1c3452;
+  --color-navy-deep: #0b1726;
+  --color-cream: #f7f3ec;
+  --color-cream-warm: #efe8dc;
+  --color-cream-border: #e1d7c6;
+  --color-saddle: #9c6b3f;
+  --color-saddle-light: #b88454;
+  --color-saddle-dark: #7d5430;
+  --color-ink: #1e232a;
+  --color-muted: #5c636d;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #9c6b3f;
+  color: #f7f3ec;
+}
+
+/* Subtle architectural grain pattern for photography placeholders */
+.photo-placeholder-surface {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(184, 132, 84, 0.14), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(18, 35, 56, 0.08), transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(156, 107, 63, 0.03) 0px,
+      rgba(156, 107, 63, 0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+.photo-placeholder-surface-dark {
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(184, 132, 84, 0.18), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(247, 243, 236, 0.06), transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(247, 243, 236, 0.03) 0px,
+      rgba(247, 243, 236, 0.03) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+}
