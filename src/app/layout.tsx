@@ -19,12 +19,13 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#122338",
+  themeColor: "#173a32",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://abdosh001.github.io/mavi-at-binicilik/"),
   title: "Mavi At Binicilik | Binicilik Kulübü, Otel & Restoran — Gümüşdere, Sarıyer",
   description:
     "Gümüşdere, Sarıyer’de binicilik dersleri, kahvaltı ve restoran, Mavi At Hotel konaklaması ve özel etkinlikler. Salı–Pazar 09:00–19:00. WhatsApp veya telefonla rezervasyon.",

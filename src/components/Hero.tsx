@@ -2,81 +2,47 @@
 
 import React from "react";
 import { BUSINESS, buildWhatsAppUrl } from "@/lib/business";
-import { CONTENT, PHOTO_SLOTS, type Lang } from "@/lib/content";
-import { ClockIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
-import { PhotoFrame } from "./PhotoFrame";
+import { CONTENT, type Lang } from "@/lib/content";
+import { MapPinIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
-interface HeroProps {
-  lang: Lang;
-}
+interface HeroProps { lang: Lang }
 
 export function Hero({ lang }: HeroProps) {
   const copy = CONTENT[lang].hero;
   const whatsappHref = buildWhatsAppUrl(copy.whatsappMessage);
 
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden bg-cream pt-28 pb-16 sm:pt-40 sm:pb-24"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-28 h-72 w-72 rounded-full border border-saddle/10 sm:right-[-5rem] sm:top-32 sm:h-[26rem] sm:w-[26rem]" />
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="hero-enter mx-auto max-w-3xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.26em] text-saddle">
-            {copy.eyebrow}
-          </p>
-
-          <h1 className="mt-5 font-serif text-4xl leading-[1.08] font-medium tracking-tight text-navy sm:text-6xl lg:text-[68px]">
-            {copy.title}
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            {copy.subtitle}
-          </p>
-
-          {/* Primary & Secondary CTAs */}
-          <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-navy px-7 py-3.5 text-sm font-medium tracking-wide text-cream shadow-sm transition-all hover:-translate-y-0.5 hover:bg-navy-light hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saddle sm:w-auto"
-            >
-              <WhatsAppIcon className="h-4 w-4 text-saddle-light" />
-              <span>{copy.primaryCta}</span>
-            </a>
-
-            <a
-              href={BUSINESS.phoneHref}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-navy/25 bg-transparent px-7 py-3.5 text-sm font-medium tracking-wide text-navy transition-all hover:-translate-y-0.5 hover:border-saddle hover:bg-white/50 hover:text-saddle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saddle sm:w-auto"
-            >
-              <PhoneIcon className="h-4 w-4 text-saddle" />
-              <span>
-                {copy.secondaryCta} · {BUSINESS.phoneDisplay}
-              </span>
-            </a>
-          </div>
-
-          {/* Quiet factual meta strip */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <ClockIcon className="h-3.5 w-3.5 text-saddle" />
-              {copy.hoursBadge}
-            </span>
-            <span
-              aria-hidden="true"
-              className="hidden h-1 w-1 rounded-full bg-saddle/50 sm:inline-block"
-            />
-            <span className="inline-flex items-center gap-1.5">
-              <MapPinIcon className="h-3.5 w-3.5 text-saddle" />
-              {copy.locationBadge}
-            </span>
+    <section id="top" className="relative px-2 pt-[5.25rem] sm:px-3 sm:pt-24">
+      <div className="hero-photo relative flex overflow-hidden rounded-[1.6rem] bg-navy sm:rounded-[2rem]">
+        <div className="mx-auto flex w-full max-w-6xl items-center px-6 py-28 sm:px-10 sm:py-32 lg:px-12">
+          <div className="hero-copy hero-enter max-w-3xl text-cream">
+            <p className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.28em] text-[#e3b98d] sm:text-xs">
+              <span className="h-px w-8 bg-[#e3b98d]" />{copy.eyebrow}
+            </p>
+            <h1 className="mt-6 max-w-3xl font-serif text-[clamp(3.2rem,8vw,6.6rem)] leading-[.91] font-medium tracking-[-.035em] text-white">
+              {copy.title}
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+              {copy.subtitle}
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-[#e1b98e] px-7 py-4 text-sm font-semibold text-[#173a32] shadow-lg shadow-black/15 transition hover:-translate-y-0.5 hover:bg-[#f0cfaa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <WhatsAppIcon className="h-4 w-4" />{copy.primaryCta}
+              </a>
+              <a href="#about" className="inline-flex min-h-13 items-center justify-center rounded-full border border-white/45 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                {lang === "tr" ? "Mavi At’ı keşfedin" : "Discover Mavi At"}
+              </a>
+            </div>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
+              <span className="inline-flex items-center gap-2"><MapPinIcon className="h-4 w-4 text-[#e3b98d]" />{copy.locationBadge}</span>
+              <span className="hidden h-1 w-1 rounded-full bg-[#e3b98d] sm:block" />
+              <a href={BUSINESS.phoneHref} className="inline-flex items-center gap-2 transition hover:text-white"><PhoneIcon className="h-4 w-4 text-[#e3b98d]" />{BUSINESS.phoneDisplay}</a>
+            </div>
           </div>
         </div>
-
-        {/* Large editorial hero photo frame */}
-        <div className="hero-enter mt-12 sm:mt-16" style={{ animationDelay: "120ms" }}>
-          <PhotoFrame slot={PHOTO_SLOTS.hero} lang={lang} priority />
+        <div className="absolute bottom-5 right-5 hidden items-center gap-3 rounded-2xl border border-white/20 bg-[#173a32]/70 px-4 py-3 text-white backdrop-blur-md sm:flex lg:bottom-8 lg:right-8">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e1b98e]/15 font-serif text-xl text-[#e1b98e]">M</span>
+          <span className="pr-1"><span className="block font-serif text-lg leading-none">Mavi At</span><span className="mt-1 block text-[9px] uppercase tracking-[.2em] text-white/65">{lang === "tr" ? "Gümüşdere · Sarıyer" : "Gümüşdere · Sarıyer"}</span></span>
         </div>
       </div>
     </section>
