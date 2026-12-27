@@ -306,7 +306,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     skipToContent: "İçeriğe geç",
     nav: {
       about: "Çiftliğimiz",
-      lessons: "Binicilik",
+      lessons: "Deneyimler",
       hotel: "Otel",
       dining: "Restoran",
       events: "Etkinlikler",
@@ -319,8 +319,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     hero: {
       eyebrow: "Gümüşdere · Sarıyer · İstanbul",
       title: "Şehrin kıyısında, atların ve doğanın sakin ritmi.",
-      subtitle:
-        "Mavi At Binicilik’te binicilik dersleri, kır kahvaltısı, restoran, Mavi At Hotel konaklaması ve özel buluşmalar bir arada.",
+      subtitle: "Binicilik, güzel sofralar ve doğada konaklama — İstanbul’un yeşilinde.",
       primaryCta: "WhatsApp ile Rezervasyon",
       secondaryCta: "Bizi Arayın",
       whatsappMessage:
@@ -330,10 +329,10 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     },
     about: {
       eyebrow: "Çiftliğimiz",
-      title: "Gümüşdere’nin yeşilinde nefes alan bir binicilik çiftliği.",
+      title: "Şehre yakın, doğanın içinde.",
       paragraphs: [
-        "İstanbul’un karmaşasından yalnızca kısa bir mesafede, Sarıyer’in Gümüşdere köyünde yer alan Mavi At Binicilik; atlarla vakit geçirmek, doğayla baş başa kalmak ve sakin bir gün ya da hafta sonu planlamak isteyen misafirlerini ağırlıyor.",
-        "Günübirlik bir binicilik dersi, uzun bir sabah kahvaltısı, Mavi At Hotel’de huzurlu bir konaklama ya da ekibinizle doğa içinde bir toplantı için çiftliğimizin kapıları Salı’dan Pazar’a açık.",
+        "Sarıyer Gümüşdere’de, atlarla ve doğayla vakit geçirebileceğiniz sakin bir çiftlik.",
+        "",
       ],
       highlightsTitle: "Ziyaret Bilgileri",
       highlights: [
@@ -346,15 +345,13 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     },
     servicesIntro: {
       eyebrow: "Deneyimler",
-      title: "Bir günden fazlası için tasarlanan dört ayrı deneyim.",
-      subtitle:
-        "Randevu, müsaitlik ve güncel detaylar için WhatsApp üzerinden doğrudan ekibimize ulaşabilirsiniz.",
+      title: "Size göre bir çiftlik günü.",
+      subtitle: "Bir deneyim seçin; ayrıntıları ekibimizle kolayca planlayın.",
     },
     lessons: {
       eyebrow: "01 · Binicilik Kulübü",
       title: "Binicilik Dersleri",
-      description:
-        "Atlarla güvenli ve dingin bir bağ kurmak isteyenler için randevulu binicilik dersleri düzenliyoruz. İster ilk kez eyere çıkın ister binicilik pratiğinizi sürdürün, size uygun gün ve saati birlikte planlayalım.",
+      description: "İlk dersiniz ya da düzenli antrenmanınız için, doğayla iç içe manejimizde size uygun bir zaman planlayalım.",
       details: [
         "Randevu ile planlanan bireysel veya programlı dersler",
         "Doğayla iç içe çiftlik ortamı",
@@ -367,8 +364,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     hotel: {
       eyebrow: "02 · Konaklama",
       title: "Mavi At Hotel",
-      description:
-        "Çiftliğin sakin atmosferini güne uyandığınız anlara taşıyın. Mavi At Hotel, şehirden uzaklaşmadan doğanın içinde dinlenmek isteyen konuklar için dingin bir konaklama deneyimi sunar.",
+      description: "Şehrin yakınında, çiftliğin sakinliğiyle güne başlayacağınız bir konaklama.",
       details: [
         "Çiftlik içinde huzurlu konaklama",
         "Binicilik ve restoran olanaklarına yürüme mesafesi",
@@ -381,8 +377,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     dining: {
       eyebrow: "03 · Mutfak",
       title: "Restoran & Kahvaltı",
-      description:
-        "Açık havada uzun bir sabah kahvaltısı ya da günün yorgunluğunu alan keyifli bir öğle ve akşam yemeği. Çiftliğimizin restoranında sevdiklerinizle doğaya karşı sofranızı paylaşabilirsiniz.",
+      description: "Uzun kahvaltılar ve sevdiklerinizle paylaşacağınız keyifli çiftlik sofraları.",
       details: [
         "Kahvaltı ve gün boyu restoran servisi",
         "Özellikle hafta sonları için önceden masa rezervasyonu önerilir",
@@ -395,8 +390,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     events: {
       eyebrow: "04 · Kurumsal & Özel",
       title: "Toplantı & Etkinlikler",
-      description:
-        "Şehir gürültüsünden uzak bir kurumsal toplantı, ekip buluşması veya özel bir kutlama için çiftliğimizin doğal atmosferini size özel planlıyoruz.",
+      description: "Toplantı, ekip günü ya da kutlamalar için doğanın içinde size özel bir buluşma.",
       details: [
         "Kurumsal toplantılar ve ekip günleri",
         "Özel davetler ve butik kutlamalar",
@@ -409,8 +403,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     gallery: {
       eyebrow: "Galeri",
       title: "Çiftlikten Kareler",
-      subtitle:
-        "Gümüşdere’deki çiftliğimizden, atlarımızdan, Mavi At Hotel odalarından ve bahçe teraslarımızdan seçkiler.",
+      subtitle: "Çiftlikteki küçük anlara göz atın.",
       placeholderNotice: "",
       filters: {
         all: "Tümü",
@@ -424,8 +417,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     instagram: {
       eyebrow: "@maviatbinicilikmerkezi",
       title: "Instagram’da Biz",
-      subtitle:
-        "Çiftliğimizdeki günlük yaşamı, atlarımızı, mevsimlerin değişimini ve duyurularımızı resmi Instagram hesabımızdan takip edin.",
+      subtitle: "Çiftlikten günlük anlar ve duyurular için Instagram’da buluşalım.",
       followButton: "Instagram’da Takip Et",
       cardTitle: "Çiftlikten en güncel paylaşımlar",
       cardBody:
@@ -436,8 +428,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     contact: {
       eyebrow: "Konum & İletişim",
       title: "Ziyaretinizi Planlayın",
-      subtitle:
-        "Binicilik dersi, oda konaklaması, kahvaltı masası veya özel etkinliğiniz için WhatsApp’tan yazabilir ya da doğrudan arayabilirsiniz.",
+      subtitle: "Bir soru ya da rezervasyon için bize yazın veya arayın.",
       addressLabel: "Adres",
       hoursLabel: "Çalışma Saatleri",
       phoneLabel: "Telefon & WhatsApp",
@@ -450,8 +441,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
       mapTitle: "Mavi At Binicilik, Gümüşdere, Sarıyer haritası",
     },
     footer: {
-      tagline:
-        "Gümüşdere, Sarıyer’de binicilik kulübü, Mavi At Hotel, restoran ve doğa içinde özel buluşmalar.",
+      tagline: "Atlar, doğa ve güzel sofralar. Gümüşdere, Sarıyer.",
       navigationTitle: "Keşfet",
       visitTitle: "Ziyaret",
       rights: "Tüm hakları saklıdır.",
@@ -468,7 +458,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     skipToContent: "Skip to content",
     nav: {
       about: "The Farm",
-      lessons: "Riding",
+      lessons: "Experiences",
       hotel: "Hotel",
       dining: "Restaurant",
       events: "Events",
@@ -481,8 +471,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     hero: {
       eyebrow: "Gümüşdere · Sarıyer · Istanbul",
       title: "A quiet countryside retreat, shaped by horses and nature.",
-      subtitle:
-        "At Mavi At Binicilik, riding lessons, farm breakfast and dining, Mavi At Hotel stays, and private gatherings come together just north of Istanbul.",
+      subtitle: "Riding, relaxed dining, and countryside stays in the green north of Istanbul.",
       primaryCta: "Book via WhatsApp",
       secondaryCta: "Call Us",
       whatsappMessage:
@@ -492,10 +481,10 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     },
     about: {
       eyebrow: "About the Farm",
-      title: "A horse riding club and countryside farm in Gümüşdere.",
+      title: "Close to the city. Close to nature.",
       paragraphs: [
-        "Set in the green hills of Gümüşdere, Sarıyer—just a short drive from central Istanbul—Mavi At Binicilik welcomes guests looking to spend unhurried time with horses and nature.",
-        "Whether you are visiting for a riding lesson, a leisurely breakfast, an overnight stay at Mavi At Hotel, or a private meeting away from the city, our gates are open Tuesday through Sunday.",
+        "A quiet farm in Gümüşdere, Sarıyer, for unhurried time with horses and nature.",
+        "",
       ],
       highlightsTitle: "Visitor Information",
       highlights: [
@@ -508,15 +497,13 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     },
     servicesIntro: {
       eyebrow: "Experiences",
-      title: "Four unhurried ways to spend your time at the farm.",
-      subtitle:
-        "Reach our team directly on WhatsApp or by phone for current availability and tailored arrangements.",
+      title: "Make a day of it.",
+      subtitle: "Choose what sounds good. We’ll help with the details.",
     },
     lessons: {
       eyebrow: "01 · Equestrian Club",
       title: "Riding Lessons",
-      description:
-        "We offer scheduled riding lessons in a calm countryside setting. Whether it is your first time in the saddle or you are continuing your riding practice, contact us to arrange a suitable session.",
+      description: "Your first ride or a regular lesson, planned around you in our outdoor arena.",
       details: [
         "Sessions arranged by appointment",
         "Peaceful farm setting surrounded by nature",
@@ -529,8 +516,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     hotel: {
       eyebrow: "02 · Stay",
       title: "Mavi At Hotel",
-      description:
-        "Extend your visit into a restful countryside stay. Mavi At Hotel offers quiet accommodation right on the farm, allowing you to wake up to fresh air and greenery without leaving Istanbul.",
+      description: "Wake up to fresh air and a slower pace, with the farm just outside your door.",
       details: [
         "Peaceful rooms set within the farm grounds",
         "Steps from the stables, breakfast, and restaurant",
@@ -543,8 +529,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     dining: {
       eyebrow: "03 · Dining",
       title: "Restaurant & Breakfast",
-      description:
-        "Gather around the table for an unhurried morning breakfast or a relaxed meal overlooking the farm. Our restaurant welcomes guests looking to slow down over good food in the open air.",
+      description: "Slow mornings, generous breakfasts, and relaxed meals with your people.",
       details: [
         "Breakfast and restaurant dining",
         "Advance table booking recommended, especially on weekends",
@@ -557,8 +542,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     events: {
       eyebrow: "04 · Gatherings",
       title: "Meetings & Events",
-      description:
-        "Host a focused corporate meeting, team retreat, or intimate private celebration in the quiet surroundings of Gümüşdere, tailored to your schedule and group.",
+      description: "Bring your team or your closest people together in a quieter setting.",
       details: [
         "Corporate meetings and off-site team days",
         "Private celebrations and boutique gatherings",
@@ -571,8 +555,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     gallery: {
       eyebrow: "Gallery",
       title: "Scenes from the Farm",
-      subtitle:
-        "A look around our grounds in Gümüşdere—from the paddocks and stables to Mavi At Hotel suites and garden terraces.",
+      subtitle: "Small moments from around the farm.",
       placeholderNotice: "",
       filters: {
         all: "All",
@@ -586,8 +569,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     instagram: {
       eyebrow: "@maviatbinicilikmerkezi",
       title: "Follow our life on the farm",
-      subtitle:
-        "See daily moments with our horses, seasonal mornings in Gümüşdere, and club updates on our official Instagram account.",
+      subtitle: "Daily life at the farm, straight from Gümüşdere.",
       followButton: "Follow on Instagram",
       cardTitle: "Latest moments from the farm",
       cardBody:
@@ -598,8 +580,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
     contact: {
       eyebrow: "Location & Contact",
       title: "Plan Your Visit",
-      subtitle:
-        "Message us on WhatsApp or call directly to book a riding lesson, reserve a table, check room availability, or plan a gathering.",
+      subtitle: "Questions or bookings? Send us a message or give us a call.",
       addressLabel: "Address",
       hoursLabel: "Opening Hours",
       phoneLabel: "Phone & WhatsApp",
@@ -612,8 +593,7 @@ export const CONTENT: Record<Lang, SiteCopy> = {
       mapTitle: "Map showing Mavi At Binicilik in Gümüşdere, Sarıyer, Istanbul",
     },
     footer: {
-      tagline:
-        "Horse riding club, Mavi At Hotel, restaurant, and private countryside gatherings in Gümüşdere, Sarıyer.",
+      tagline: "Horses, nature, and good food. Gümüşdere, Sarıyer.",
       navigationTitle: "Explore",
       visitTitle: "Visit",
       rights: "All rights reserved.",

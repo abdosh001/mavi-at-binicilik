@@ -14,10 +14,7 @@ export function Footer({ lang }: FooterProps) {
 
   const navLinks = [
     { href: "#about", label: copy.nav.about },
-    { href: "#lessons", label: copy.nav.lessons },
-    { href: "#hotel", label: copy.nav.hotel },
-    { href: "#dining", label: copy.nav.dining },
-    { href: "#events", label: copy.nav.events },
+    { href: "#experiences", label: copy.nav.lessons },
     { href: "#gallery", label: copy.nav.gallery },
     { href: "#contact", label: copy.nav.contact },
   ];

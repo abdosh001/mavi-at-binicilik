@@ -5,66 +5,31 @@ import { CONTENT, PHOTO_SLOTS, type Lang } from "@/lib/content";
 import { PhotoFrame } from "./PhotoFrame";
 import { Reveal } from "./Reveal";
 
-interface AboutSectionProps {
-  lang: Lang;
-}
+interface AboutSectionProps { lang: Lang }
 
 export function AboutSection({ lang }: AboutSectionProps) {
   const copy = CONTENT[lang].about;
 
   return (
-    <section
-      id="about"
-      className="scroll-mt-24 border-t border-cream-border/70 bg-cream-warm/45 py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Editorial portrait frame */}
-          <Reveal className="lg:col-span-5">
-            <PhotoFrame slot={PHOTO_SLOTS.about} lang={lang} />
-          </Reveal>
-
-          {/* Story & verified visitor facts */}
-          <Reveal delayMs={100} className="lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.24em] text-saddle">
-              {copy.eyebrow}
-            </p>
-            <h2 className="mt-4 font-serif text-3xl leading-[1.15] font-medium text-navy sm:text-5xl">
-              {copy.title}
-            </h2>
-
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted sm:text-[17px]">
-              {copy.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-
-            {/* Verified facts list */}
-            <div className="mt-9 border-t border-cream-border pt-7">
-              <p className="text-xs font-medium uppercase tracking-[0.2em] text-navy/60">
-                {copy.highlightsTitle}
-              </p>
-              <dl className="mt-4 divide-y divide-cream-border/70">
-                {copy.highlights.map((item) => (
-                  <div
-                    key={item.label}
-                    className="grid gap-1 py-3 sm:grid-cols-3 sm:gap-4"
-                  >
-                    <dt className="text-xs font-medium uppercase tracking-wider text-saddle">
-                      {item.label}
-                    </dt>
-                    <dd className="text-sm text-navy sm:col-span-2">
-                      {item.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-4 text-xs leading-relaxed text-muted">
-                {copy.accessibilityNote}
-              </p>
-            </div>
-          </Reveal>
-        </div>
+    <section id="about" className="scroll-mt-24 bg-cream-warm/45 py-16 sm:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14">
+        <Reveal>
+          <PhotoFrame slot={{ ...PHOTO_SLOTS.about, aspect: "aspect-[4/3] sm:aspect-[16/10]" }} lang={lang} />
+        </Reveal>
+        <Reveal delayMs={100}>
+          <p className="text-xs font-medium uppercase tracking-[0.24em] text-saddle">{copy.eyebrow}</p>
+          <h2 className="mt-3 max-w-xl font-serif text-3xl leading-[1.1] font-medium text-navy sm:text-5xl">{copy.title}</h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{copy.paragraphs[0]}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {copy.highlights.slice(0, 2).map((item) => (
+              <div key={item.label} className="rounded-xl border border-cream-border bg-cream/80 px-4 py-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-saddle">{item.label}</p>
+                <p className="mt-1 text-xs font-medium text-navy sm:text-sm">{item.value}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-[11px] leading-relaxed text-muted">{copy.accessibilityNote}</p>
+        </Reveal>
       </div>
     </section>
   );

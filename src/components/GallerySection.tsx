@@ -136,9 +136,6 @@ export function GallerySection({ lang }: GallerySectionProps) {
                     slot={{ ...slot, aspect: "aspect-[4/3]" }}
                     lang={lang}
                   />
-                  <p className="mt-2.5 text-xs tracking-wide text-muted transition-colors group-hover:text-navy">
-                    {caption}
-                  </p>
                 </button>
               </Reveal>
             );
