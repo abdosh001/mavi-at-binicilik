@@ -3,12 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { assetPath, BUSINESS, buildWhatsAppUrl } from "@/lib/business";
 import { CONTENT, type Lang } from "@/lib/content";
-import {
-  CloseIcon,
-  InstagramIcon,
-  MenuIcon,
-  WhatsAppIcon,
-} from "./Icons";
+import { CloseIcon, InstagramIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
 interface HeaderProps {
   lang: Lang;
@@ -24,19 +19,15 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
   const menuPanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-      closeButtonRef.current?.focus();
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (menuOpen) closeButtonRef.current?.focus();
     return () => {
       document.body.style.overflow = "";
     };
@@ -44,20 +35,15 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
 
   useEffect(() => {
     if (!menuOpen) return;
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
         menuButtonRef.current?.focus();
         return;
       }
-
       if (event.key === "Tab") {
-        const focusable = menuPanelRef.current?.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])'
-        );
+        const focusable = menuPanelRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
         if (!focusable?.length) return;
-
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (event.shiftKey && document.activeElement === first) {
@@ -69,7 +55,6 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
         }
       }
     };
-
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
@@ -82,137 +67,119 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
   ];
 
   const whatsappHref = buildWhatsAppUrl(copy.hero.whatsappMessage);
+  const light = !scrolled; // transparent header over the dark hero
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "border-b border-cream-border/80 bg-cream/95 py-3 shadow-xs backdrop-blur-md"
-            : "bg-cream/90 py-4 backdrop-blur-sm"
-        }`}
-      >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
-          {/* Brand Wordmark */}
-          <a
-            href="#top"
-            className="group flex shrink-0 items-center gap-2 text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-saddle sm:gap-3"
-          >
+      <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+        <div
+          className={`mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full py-2 pr-2 pl-4 transition-all duration-500 sm:pl-5 ${
+            scrolled
+              ? "border border-white/60 bg-paper/80 shadow-[0_10px_40px_-18px_rgba(11,23,41,0.35)] backdrop-blur-xl"
+              : "border border-white/15 bg-white/[0.06] backdrop-blur-md"
+          }`}
+        >
+          {/* Brand */}
+          <a href="#top" className="group flex shrink-0 items-center gap-2.5" aria-label="Mavi At Binicilik">
             <img
-              src={assetPath("/images/logo-mark-navy.webp")}
+              src={assetPath(light ? "/images/logo-mark-cream.webp" : "/images/logo-mark-navy.webp")}
               alt="Mavi At Binicilik Merkezi logosu"
               width={64}
               height={32}
-              className="h-7 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-9"
+              className="h-7 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:-translate-x-0.5 sm:h-8"
             />
-            <div className="flex flex-col leading-none">
-              <span className="whitespace-nowrap font-serif text-lg leading-none font-semibold tracking-[0.1em] text-navy sm:text-2xl sm:tracking-[0.12em]">
-                MAVİ AT
+            <span className="flex flex-col leading-none">
+              <span className={`font-display text-[1.35rem] leading-none tracking-wide transition-colors sm:text-2xl ${light ? "text-white" : "text-navy"}`}>
+                Mavi At
               </span>
-              <span className="mt-1 whitespace-nowrap text-[8.5px] leading-none font-medium uppercase tracking-[0.14em] text-saddle sm:text-[10px] sm:tracking-[0.22em]">
+              <span className={`mt-0.5 text-[8.5px] font-semibold uppercase tracking-[0.24em] transition-colors sm:text-[9px] ${light ? "text-white/60" : "text-stone"}`}>
                 Binicilik Merkezi
               </span>
-            </div>
+            </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav
-            aria-label={lang === "tr" ? "Ana menü" : "Primary navigation"}
-            className="hidden items-center gap-7 lg:flex"
-          >
+          {/* Desktop navigation */}
+          <nav aria-label={lang === "tr" ? "Ana menü" : "Primary navigation"} className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[13px] font-medium tracking-wide text-navy/80 transition-colors hover:text-saddle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-saddle"
+                className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
+                  light ? "text-white/80 hover:bg-white/10 hover:text-white" : "text-navy/75 hover:bg-navy/5 hover:text-navy"
+                }`}
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          {/* Right Utilities */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3.5">
-            {/* TR / EN Toggle */}
+          {/* Utilities */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <div
               role="group"
               aria-label={lang === "tr" ? "Dil seçimi" : "Language switch"}
-              className="inline-flex items-center rounded-full border border-cream-border bg-cream-warm/80 p-0.5 text-[11px] font-medium sm:text-xs"
+              className={`relative inline-flex items-center rounded-full p-0.5 text-[11px] font-bold ${light ? "bg-white/10" : "bg-navy/[0.06]"}`}
             >
-              <button
-                type="button"
-                onClick={() => onToggleLang("tr")}
-                aria-pressed={lang === "tr"}
-                className={`rounded-full px-2 py-1 transition-colors sm:px-2.5 ${
-                  lang === "tr"
-                    ? "bg-navy text-cream"
-                    : "text-navy/70 hover:text-navy"
-                }`}
-              >
-                TR
-              </button>
-              <button
-                type="button"
-                onClick={() => onToggleLang("en")}
-                aria-pressed={lang === "en"}
-                className={`rounded-full px-2 py-1 transition-colors sm:px-2.5 ${
-                  lang === "en"
-                    ? "bg-navy text-cream"
-                    : "text-navy/70 hover:text-navy"
-                }`}
-              >
-                EN
-              </button>
+              <span
+                aria-hidden="true"
+                className={`absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full shadow-sm transition-all duration-300 ${
+                  light ? "bg-white" : "bg-navy"
+                } ${lang === "tr" ? "left-0.5" : "left-1/2"}`}
+              />
+              {(["tr", "en"] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => onToggleLang(code)}
+                  aria-pressed={lang === code}
+                  className={`relative z-10 w-8 rounded-full py-1.5 uppercase transition-colors ${
+                    lang === code ? (light ? "text-navy" : "text-white") : light ? "text-white/70" : "text-navy/60"
+                  }`}
+                >
+                  {code}
+                </button>
+              ))}
             </div>
 
-            {/* Instagram Icon Link */}
             <a
               href={BUSINESS.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Instagram ${BUSINESS.instagramHandle}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-cream-border text-navy transition-colors hover:border-saddle hover:text-saddle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saddle sm:h-9 sm:w-9"
+              className={`hidden h-9 w-9 items-center justify-center rounded-full transition-colors sm:inline-flex ${
+                light ? "text-white hover:bg-white/10" : "text-navy hover:bg-navy/5"
+              }`}
             >
               <InstagramIcon className="h-4 w-4" />
             </a>
 
-            {/* Desktop WhatsApp CTA */}
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-navy px-4 py-2 text-xs font-medium tracking-wide text-cream transition-colors hover:bg-navy-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saddle sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-clay px-5 py-2.5 text-[13px] font-bold text-white shadow-[0_8px_24px_-10px_rgba(207,99,62,0.8)] transition hover:-translate-y-px hover:bg-[#b9532f] sm:inline-flex"
             >
-              <WhatsAppIcon className="h-3.5 w-3.5 text-saddle-light" />
-              <span>{copy.nav.bookNow}</span>
+              <WhatsAppIcon className="h-4 w-4" />
+              {copy.nav.bookNow}
             </a>
 
-            {/* Mobile Menu Button */}
             <button
               ref={menuButtonRef}
               type="button"
-              onClick={() =>
-                setMenuOpen((prev) => {
-                  if (prev) menuButtonRef.current?.focus();
-                  return !prev;
-                })
-              }
+              onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={menuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-cream-border text-navy sm:h-9 sm:w-9 lg:hidden"
+              aria-label={copy.nav.openMenu}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full lg:hidden ${
+                light ? "bg-white text-navy" : "bg-navy text-white"
+              }`}
             >
-              {menuOpen ? (
-                <CloseIcon className="h-5 w-5" />
-              ) : (
-                <MenuIcon className="h-5 w-5" />
-              )}
+              <MenuIcon className="h-[18px] w-[18px]" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
       {menuOpen && (
         <div
           id="mobile-nav-drawer"
@@ -220,28 +187,13 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="mobile-menu-title"
-          className="menu-enter fixed inset-0 z-50 flex flex-col bg-navy text-cream lg:hidden"
+          className="menu-enter fixed inset-0 z-50 flex flex-col overflow-y-auto bg-midnight text-white lg:hidden"
         >
-          <div className="flex items-center justify-between border-b border-cream/10 px-5 py-4">
-            <div className="flex items-center gap-3">
-              <img
-                src={assetPath("/images/logo-mark-cream.webp")}
-                alt="Mavi At Binicilik Merkezi logosu"
-                width={64}
-                height={32}
-                className="h-8 w-auto object-contain"
-              />
-              <div className="flex flex-col leading-none">
-                <span
-                  id="mobile-menu-title"
-                  className="font-serif text-xl font-semibold tracking-[0.12em] text-cream"
-                >
-                  MAVİ AT
-                </span>
-                <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.22em] text-saddle-light">
-                  Binicilik Merkezi
-                </span>
-              </div>
+          <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-32 h-96 w-96 rounded-full bg-azure/30 blur-3xl" />
+          <div className="relative flex items-center justify-between px-6 pt-6">
+            <div className="flex items-center gap-2.5">
+              <img src={assetPath("/images/logo-mark-cream.webp")} alt="" width={64} height={32} className="h-8 w-auto object-contain" />
+              <span id="mobile-menu-title" className="font-display text-2xl">Mavi At</span>
             </div>
             <button
               ref={closeButtonRef}
@@ -251,55 +203,51 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
                 menuButtonRef.current?.focus();
               }}
               aria-label={copy.nav.closeMenu}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream transition-colors hover:border-saddle-light hover:text-saddle-light"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
           </div>
 
-          <nav
-            aria-label={lang === "tr" ? "Mobil menü" : "Mobile navigation"}
-            className="flex flex-1 flex-col justify-center gap-5 px-8 py-8"
-          >
-            {navItems.map((item) => (
+          <nav aria-label={lang === "tr" ? "Mobil menü" : "Mobile navigation"} className="relative flex flex-1 flex-col justify-center gap-1 px-6 py-10">
+            {navItems.map((item, index) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="group flex items-center justify-between font-serif text-3xl font-normal tracking-wide text-cream transition-colors hover:text-saddle-light"
+                style={{ animationDelay: `${80 + index * 60}ms` }}
+                className="menu-item-enter group flex items-baseline gap-4 border-b border-white/10 py-4"
               >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className="text-sm text-saddle-light opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100"
-                >
-                  ↗
-                </span>
+                <span className="text-xs font-semibold text-clay-light">0{index + 1}</span>
+                <span className="font-display text-[2.6rem] leading-none transition-transform group-hover:translate-x-1">{item.label}</span>
               </a>
             ))}
           </nav>
 
-          <div className="space-y-3 border-t border-cream/10 px-6 py-6">
+          <div className="relative space-y-3 px-6 pb-8">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-saddle px-6 py-3.5 text-sm font-medium text-cream transition-colors hover:bg-saddle-light"
+              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-clay px-6 py-4 text-sm font-bold text-white"
             >
               <WhatsAppIcon className="h-4 w-4" />
-              <span>{copy.hero.primaryCta}</span>
+              {copy.hero.primaryCta}
             </a>
-            <div className="flex items-center justify-between pt-2 text-xs text-cream/70">
-              <span>{BUSINESS.phoneDisplay}</span>
+            <div className="grid grid-cols-2 gap-3">
+              <a href={BUSINESS.phoneHref} className="flex items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-3.5 text-xs font-semibold">
+                <PhoneIcon className="h-4 w-4 text-clay-light" />
+                {BUSINESS.phoneDisplay}
+              </a>
               <a
                 href={BUSINESS.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-cream hover:text-saddle-light"
+                className="flex items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-3.5 text-xs font-semibold"
               >
-                <InstagramIcon className="h-4 w-4" />
-                <span>{BUSINESS.instagramHandle}</span>
+                <InstagramIcon className="h-4 w-4 text-clay-light" />
+                Instagram
               </a>
             </div>
           </div>

@@ -184,3 +184,76 @@ export function EquestrianEmblem({ className = "h-6 w-6" }: IconProps) {
     </svg>
   );
 }
+
+function StrokeIcon({ className, children }: IconProps & { children: React.ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function ArrowRightIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </StrokeIcon>
+  );
+}
+
+export function ChevronLeftIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="m15 18-6-6 6-6" />
+    </StrokeIcon>
+  );
+}
+
+export function ChevronRightIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="m9 18 6-6-6-6" />
+    </StrokeIcon>
+  );
+}
+
+export function CheckIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M20 6 9 17l-5-5" />
+    </StrokeIcon>
+  );
+}
+
+export function AccessibilityIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <circle cx="16" cy="4" r="1" />
+      <path d="m18 19 1-7-6 1" />
+      <path d="m5 8 3-3 5.5 3-2.36 3.5" />
+      <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+      <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+    </StrokeIcon>
+  );
+}
+
+export function ExpandIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <StrokeIcon className={className}>
+      <path d="M15 3h6v6" />
+      <path d="M9 21H3v-6" />
+      <path d="m21 3-7 7" />
+      <path d="m3 21 7-7" />
+    </StrokeIcon>
+  );
+}
