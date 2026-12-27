@@ -17,14 +17,14 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const closed = lang === "tr" ? BUSINESS.hours.closedTr : BUSINESS.hours.closedEn;
 
   const rows = [
-    { icon: MapPinIcon, label: copy.addressLabel, value: BUSINESS.address.full, sub: copy.directionsCta, href: BUSINESS.googleMapsUrl, external: true },
+    { icon: MapPinIcon, label: copy.addressLabel, value: BUSINESS.address.full, href: BUSINESS.googleMapsUrl, external: true },
     { icon: ClockIcon, label: copy.hoursLabel, value: hours, sub: closed },
     { icon: PhoneIcon, label: copy.phoneLabel, value: BUSINESS.phoneDisplay, href: BUSINESS.phoneHref },
     { icon: InstagramIcon, label: copy.socialLabel, value: BUSINESS.instagramHandle, href: BUSINESS.instagramUrl, external: true },
   ];
 
   return (
-    <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="contact" className="scroll-mt-28 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
           <Reveal className="relative overflow-hidden rounded-[2rem] bg-navy p-7 text-white sm:p-10 lg:col-span-5">
@@ -67,7 +67,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 })}
               </dl>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                 <a
                   href={whatsappHref}
                   target="_blank"

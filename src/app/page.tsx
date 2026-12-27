@@ -7,7 +7,6 @@ import { Footer } from "@/components/Footer";
 import { GallerySection } from "@/components/GallerySection";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { InstagramSection } from "@/components/InstagramSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { StickyWhatsApp } from "@/components/StickyWhatsApp";
 import { CONTENT, type Lang } from "@/lib/content";
@@ -35,7 +34,6 @@ export default function HomePage() {
         <AboutSection lang={lang} />
         <ServicesSection lang={lang} />
         <GallerySection lang={lang} />
-        <InstagramSection lang={lang} />
         <ContactSection lang={lang} />
       </main>
 

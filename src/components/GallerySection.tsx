@@ -83,7 +83,7 @@ export function GallerySection({ lang }: GallerySectionProps) {
   }, [lightboxIndex, close, step]);
 
   return (
-    <section id="gallery" className="scroll-mt-24 bg-paper py-20 sm:py-28">
+    <section id="gallery" className="scroll-mt-28 bg-paper py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

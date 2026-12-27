@@ -67,7 +67,7 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
   ];
 
   const whatsappHref = buildWhatsAppUrl(copy.hero.whatsappMessage);
-  const light = !scrolled; // transparent header over the dark hero
+  const light = !scrolled;
 
   return (
     <>
@@ -75,7 +75,7 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
         <div
           className={`mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full py-2 pr-2 pl-4 transition-all duration-500 sm:pl-5 ${
             scrolled
-              ? "border border-white/60 bg-paper/80 shadow-[0_10px_40px_-18px_rgba(11,23,41,0.35)] backdrop-blur-xl"
+              ? "border border-white/60 bg-paper/85 shadow-[0_10px_40px_-18px_rgba(11,23,41,0.35)] backdrop-blur-xl"
               : "border border-white/15 bg-white/[0.06] backdrop-blur-md"
           }`}
         >
@@ -140,18 +140,6 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
                 </button>
               ))}
             </div>
-
-            <a
-              href={BUSINESS.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Instagram ${BUSINESS.instagramHandle}`}
-              className={`hidden h-9 w-9 items-center justify-center rounded-full transition-colors sm:inline-flex ${
-                light ? "text-white hover:bg-white/10" : "text-navy hover:bg-navy/5"
-              }`}
-            >
-              <InstagramIcon className="h-4 w-4" />
-            </a>
 
             <a
               href={whatsappHref}

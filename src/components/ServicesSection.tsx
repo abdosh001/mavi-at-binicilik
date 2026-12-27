@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { BUSINESS, buildWhatsAppUrl } from "@/lib/business";
+import { buildWhatsAppUrl } from "@/lib/business";
 import { CONTENT, PHOTO_SLOTS, type Lang, type PhotoSlotSpec } from "@/lib/content";
-import { ArrowRightIcon, CheckIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
+import { ArrowRightIcon, CheckIcon, WhatsAppIcon } from "./Icons";
 import { PhotoFrame } from "./PhotoFrame";
 import { Reveal } from "./Reveal";
 
@@ -35,7 +35,7 @@ export function ServicesSection({ lang }: ServicesSectionProps) {
   const item = offerings[activeIndex];
 
   return (
-    <section id="experiences" className="relative scroll-mt-24 overflow-hidden bg-midnight py-20 text-white sm:py-28">
+    <section id="experiences" className="relative scroll-mt-28 overflow-hidden bg-midnight py-16 text-white sm:py-24">
       <div aria-hidden="true" className="pointer-events-none absolute -top-48 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-azure/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -52,7 +52,7 @@ export function ServicesSection({ lang }: ServicesSectionProps) {
           <p className="max-w-sm text-base leading-relaxed text-white/65">{copy.servicesIntro.subtitle}</p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-10 grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Selector */}
           <div
             role="tablist"
@@ -85,57 +85,49 @@ export function ServicesSection({ lang }: ServicesSectionProps) {
                 </button>
               );
             })}
-
-            <a
-              href={BUSINESS.phoneHref}
-              className="mt-8 hidden items-center gap-3 rounded-2xl bg-white/[0.06] p-4 text-sm font-semibold text-white/80 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white lg:flex"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10"><PhoneIcon className="h-4 w-4 text-clay-light" /></span>
-              {BUSINESS.phoneDisplay}
-            </a>
           </div>
 
-          {/* Panel */}
+          {/* Unobstructed photo + clean detail bar below */}
           <div
             key={item.key}
             id="exp-panel"
             role="tabpanel"
             aria-labelledby={`exp-tab-${item.key}`}
-            className="panel-enter relative overflow-hidden rounded-[2rem] bg-navy lg:col-span-8"
+            className="panel-enter overflow-hidden rounded-[2rem] bg-navy ring-1 ring-white/10 lg:col-span-8"
           >
             <PhotoFrame
-              slot={{ ...item.slot, aspect: "aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[580px]" }}
+              slot={{ ...item.slot, aspect: "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/10]" }}
               lang={lang}
               rounded="rounded-none"
-              zoom={false}
             />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-midnight/85 via-midnight/20 to-transparent lg:block" />
 
-            <div className="relative p-6 sm:p-8 lg:absolute lg:right-6 lg:bottom-6 lg:left-6 lg:max-w-xl lg:rounded-3xl lg:border lg:border-white/15 lg:bg-midnight/55 lg:p-8 lg:backdrop-blur-xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-clay-light">{item.eyebrow}</p>
-              <h3 className="mt-3 font-display text-4xl leading-none sm:text-5xl">{item.title}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">{item.description}</p>
-              <ul className="mt-5 space-y-2">
-                {item.details.slice(0, 2).map((detail) => (
-                  <li key={detail} className="flex items-start gap-2.5 text-sm text-white/85">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-azure/30 text-azure-light"><CheckIcon className="h-3 w-3" /></span>
-                    {detail}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-12 md:items-end md:gap-8">
+              <div className="md:col-span-7">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-clay-light">{item.eyebrow}</p>
+                <h3 className="mt-2.5 font-display text-3xl leading-none sm:text-4xl">{item.title}</h3>
+                <p className="mt-3.5 text-sm leading-relaxed text-white/75 sm:text-base">{item.description}</p>
+              </div>
+
+              <div className="flex flex-col items-start gap-5 md:col-span-5">
+                <ul className="space-y-2">
+                  {item.details.slice(0, 2).map((detail) => (
+                    <li key={detail} className="flex items-start gap-2.5 text-xs leading-relaxed text-white/85 sm:text-sm">
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-azure/30 text-azure-light">
+                        <CheckIcon className="h-2.5 w-2.5" />
+                      </span>
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+
                 <a
                   href={buildWhatsAppUrl(item.whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-navy transition hover:bg-clay hover:text-white"
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
                   {item.ctaLabel}
-                </a>
-                <a href={BUSINESS.phoneHref} className="inline-flex items-center gap-2 rounded-full px-3 py-3 text-sm font-semibold text-white/80 hover:text-white lg:hidden">
-                  <PhoneIcon className="h-4 w-4 text-clay-light" />
-                  {BUSINESS.phoneDisplay}
                 </a>
               </div>
             </div>
