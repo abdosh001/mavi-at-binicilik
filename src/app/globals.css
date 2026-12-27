@@ -42,9 +42,12 @@ body {
 
 .hero-photo {
   min-height: min(760px, calc(100svh - 36px));
-  background-image: linear-gradient(90deg, rgba(12, 31, 26, .82) 0%, rgba(12, 31, 26, .62) 38%, rgba(12, 31, 26, .12) 78%), linear-gradient(0deg, rgba(12, 31, 26, .38), transparent 45%), url('/images/hero.webp');
-  background-position: center 54%;
-  background-size: cover;
+}
+
+.hero-photo-image { object-position: center 54%; }
+
+.hero-photo-overlay {
+  background-image: linear-gradient(90deg, rgba(12, 31, 26, .82) 0%, rgba(12, 31, 26, .62) 38%, rgba(12, 31, 26, .12) 78%), linear-gradient(0deg, rgba(12, 31, 26, .38), transparent 45%);
 }
 
 .hero-copy { text-shadow: 0 2px 24px rgba(0, 0, 0, .18); }
@@ -52,8 +55,10 @@ body {
 @media (max-width: 640px) {
   .hero-photo {
     min-height: min(760px, calc(100svh - 16px));
-    background-image: linear-gradient(90deg, rgba(12, 31, 26, .72), rgba(12, 31, 26, .28)), linear-gradient(0deg, rgba(12, 31, 26, .48), transparent 60%), url('/images/hero.webp');
-    background-position: 58% center;
+    .hero-photo-image { object-position: 58% center; }
+    .hero-photo-overlay {
+      background-image: linear-gradient(90deg, rgba(12, 31, 26, .72), rgba(12, 31, 26, .28)), linear-gradient(0deg, rgba(12, 31, 26, .48), transparent 60%);
+    }
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { BUSINESS, buildWhatsAppUrl } from "@/lib/business";
+import { assetPath, BUSINESS, buildWhatsAppUrl } from "@/lib/business";
 import { CONTENT, type Lang } from "@/lib/content";
 import { MapPinIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
@@ -14,7 +14,9 @@ export function Hero({ lang }: HeroProps) {
   return (
     <section id="top" className="relative px-2 pt-[5.25rem] sm:px-3 sm:pt-24">
       <div className="hero-photo relative flex overflow-hidden rounded-[1.6rem] bg-navy sm:rounded-[2rem]">
-        <div className="mx-auto flex w-full max-w-6xl items-center px-6 py-28 sm:px-10 sm:py-32 lg:px-12">
+        <img src={assetPath("/images/hero.webp")} alt="" aria-hidden="true" className="hero-photo-image absolute inset-0 h-full w-full object-cover" />
+        <div className="hero-photo-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center px-6 py-28 sm:px-10 sm:py-32 lg:px-12">
           <div className="hero-copy hero-enter max-w-3xl text-cream">
             <p className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.28em] text-[#e3b98d] sm:text-xs">
               <span className="h-px w-8 bg-[#e3b98d]" />{copy.eyebrow}
@@ -40,7 +42,7 @@ export function Hero({ lang }: HeroProps) {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-5 right-5 hidden items-center gap-3 rounded-2xl border border-white/20 bg-[#173a32]/70 px-4 py-3 text-white backdrop-blur-md sm:flex lg:bottom-8 lg:right-8">
+        <div className="absolute bottom-5 right-5 z-10 hidden items-center gap-3 rounded-2xl border border-white/20 bg-[#173a32]/70 px-4 py-3 text-white backdrop-blur-md sm:flex lg:bottom-8 lg:right-8">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e1b98e]/15 font-serif text-xl text-[#e1b98e]">M</span>
           <span className="pr-1"><span className="block font-serif text-lg leading-none">Mavi At</span><span className="mt-1 block text-[9px] uppercase tracking-[.2em] text-white/65">{lang === "tr" ? "Gümüşdere · Sarıyer" : "Gümüşdere · Sarıyer"}</span></span>
         </div>
