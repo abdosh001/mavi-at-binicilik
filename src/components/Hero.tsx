@@ -36,16 +36,16 @@ export function Hero({ lang }: HeroProps) {
               </a>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium tracking-wide text-white/80 sm:text-sm">
-              <span className="inline-flex items-center gap-2"><MapPinIcon className="h-4 w-4 text-[#e3b98d]" />{copy.locationBadge}</span>
+              <a href={BUSINESS.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition hover:text-white hover:underline hover:underline-offset-4"><MapPinIcon className="h-4 w-4 text-[#e3b98d]" />{copy.locationBadge}</a>
               <span className="hidden h-1 w-1 rounded-full bg-[#e3b98d] sm:block" />
               <a href={BUSINESS.phoneHref} className="inline-flex items-center gap-2 transition hover:text-white"><PhoneIcon className="h-4 w-4 text-[#e3b98d]" />{BUSINESS.phoneDisplay}</a>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-5 right-5 z-10 hidden items-center gap-3 rounded-2xl border border-white/20 bg-[#173a32]/70 px-4 py-3 text-white backdrop-blur-md sm:flex lg:bottom-8 lg:right-8">
+        <a href={BUSINESS.googleMapsUrl} target="_blank" rel="noopener noreferrer" aria-label={lang === "tr" ? "Google Haritalar’da Mavi At Binicilik konumunu aç" : "Open Mavi At Binicilik in Google Maps"} className="absolute bottom-5 right-5 z-10 hidden items-center gap-3 rounded-2xl border border-white/20 bg-[#173a32]/70 px-4 py-3 text-white backdrop-blur-md transition hover:bg-[#173a32]/90 sm:flex lg:bottom-8 lg:right-8">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e1b98e]/15 font-serif text-xl text-[#e1b98e]">M</span>
           <span className="pr-1"><span className="block font-serif text-lg leading-none">Mavi At</span><span className="mt-1 block text-[9px] uppercase tracking-[.2em] text-white/65">{lang === "tr" ? "Gümüşdere · Sarıyer" : "Gümüşdere · Sarıyer"}</span></span>
-        </div>
+        </a>
       </div>
     </section>
   );

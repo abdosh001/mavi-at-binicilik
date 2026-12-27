@@ -48,7 +48,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
                     {copy.addressLabel}
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-navy">
-                    {BUSINESS.address.full}
+                    <a href={BUSINESS.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-saddle hover:underline">
+                      {BUSINESS.address.full}
+                    </a>
                   </dd>
                   <a
                     href={BUSINESS.googleMapsUrl}
