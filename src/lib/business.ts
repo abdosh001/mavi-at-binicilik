@@ -41,11 +41,3 @@ export function assetPath(path: string): string {
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
-
-/**
- * Optional: Paste up to 6 official Instagram post URLs here
- * (e.g. "https://www.instagram.com/p/XXXXXXXXXXX/") to display
- * lazy-loaded official Instagram embeds until the Graph API feed is connected.
- * Keep empty to display the clean Follow Card.
- */
-export const INSTAGRAM_EMBED_URLS: string[] = [];

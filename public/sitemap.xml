@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://abdosh001.github.io/mavi-at-binicilik/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://abdosh001.github.io/mavi-at-binicilik/images/hero.webp</image:loc>
+      <image:title>Mavi At Binicilik — Gümüşdere, Sarıyer, İstanbul</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://abdosh001.github.io/mavi-at-binicilik/images/riding-lessons.webp</image:loc>
+      <image:title>Mavi At Binicilik Dersleri ve Manej</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://abdosh001.github.io/mavi-at-binicilik/images/hotel-room.webp</image:loc>
+      <image:title>Mavi At Hotel — Gümüşdere, Sarıyer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://abdosh001.github.io/mavi-at-binicilik/images/restaurant-breakfast.webp</image:loc>
+      <image:title>Mavi At Restoran ve Kahvaltı</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://abdosh001.github.io/mavi-at-binicilik/images/events-space.webp</image:loc>
+      <image:title>Mavi At Toplantı ve Etkinlik Alanı</image:title>
+    </image:image>
+  </url>
+</urlset>

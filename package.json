@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "fetch:instagram": "node scripts/fetch-instagram.mjs"
+    "start": "next start"
   },
   "dependencies": {
     "next": "^15.3.0",

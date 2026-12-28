@@ -165,26 +165,6 @@ export function CameraIcon({ className = "h-5 w-5" }: IconProps) {
   );
 }
 
-export function EquestrianEmblem({ className = "h-6 w-6" }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M9 26V14.5C9 9.8 12.2 6 16 6s7 3.8 7 8.5V26" />
-      <path d="M6.5 26h19" />
-      <path d="M12.5 14.5c0-2.5 1.6-4.5 3.5-4.5s3.5 2 3.5 4.5" />
-      <circle cx="16" cy="17.5" r="1.2" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 function StrokeIcon({ className, children }: IconProps & { children: React.ReactNode }) {
   return (
     <svg

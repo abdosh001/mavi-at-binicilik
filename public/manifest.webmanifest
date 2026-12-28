@@ -1,0 +1,10 @@
+{
+  "name": "Mavi At Binicilik Merkezi",
+  "short_name": "Mavi At",
+  "description": "Gümüşdere, Sarıyer’de binicilik dersleri, kahvaltı ve restoran, Mavi At Hotel konaklaması ve özel etkinlikler.",
+  "start_url": "/mavi-at-binicilik/",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#0b1729",
+  "lang": "tr"
+}
